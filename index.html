@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A portfolio of data visualisation, machine learning and web development projects.">
+  <title>Portfolio | Selected Work</title>
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="bootstrap.bundle.min.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-md container" aria-label="Main navigation">
+      <a class="navbar-brand" href="#home">Portfolio</a>
+      <button class="navbar-toggler btn btn-accent" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+      <div class="collapse navbar-collapse" id="navigation">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="row align-items-center hero-grid g-0">
+          <div class="col-md-6">
+            <h1 data-profile="name" data-fallback="Data &amp; software portfolio">Data &amp; software portfolio</h1>
+          </div>
+          <div class="col-md-6 hero-copy">
+            <div id="portrait-column" hidden><img id="portrait" class="portrait img-fluid" width="400" height="400" alt="Portrait"></div>
+            <p class="discipline" data-profile="discipline" data-fallback="Data visualisation · Machine learning">Data visualisation · Machine learning</p>
+            <p class="hero-intro" data-profile="positioning" data-fallback="I explore data through visualisation, model evaluation and web applications.">I explore data through visualisation, model evaluation and web applications.</p>
+            <div class="d-flex gap-2 flex-wrap">
+              <a class="btn btn-accent" href="#projects">View Projects</a>
+              <button class="btn btn-line" type="button" data-bs-toggle="modal" data-bs-target="#contact-modal">Contact Me</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section container" aria-labelledby="projects-title">
+      <div class="project-heading">
+        <h2 id="projects-title">Selected projects</h2>
+        <div id="project-filters" class="filters" role="group" aria-label="Filter projects by topic">
+          <button class="btn filter-button" type="button" data-topic="All" aria-controls="project-list" aria-pressed="true">All</button>
+          <button class="btn filter-button" type="button" data-topic="Data Visualisation" aria-controls="project-list" aria-pressed="false">Data Visualisation</button>
+          <button class="btn filter-button" type="button" data-topic="Machine Learning" aria-controls="project-list" aria-pressed="false">Machine Learning</button>
+          <button class="btn filter-button" type="button" data-topic="Web Development" aria-controls="project-list" aria-pressed="false">Web Development</button>
+        </div>
+      </div>
+      <p id="project-count" class="count visually-hidden" role="status">3 projects</p>
+      <div id="project-list" class="row g-0">
+        <div class="col-12" data-topic="Data Visualisation">
+          <article class="card project project-feature">
+            <div class="feature-grid">
+              <div class="card-body">
+                <h3 class="card-title mb-3">PC Parts Analysis</h3>
+                <p class="project-label">Data Visualisation · Year 4</p>
+                <p>How many CPU and GPU combinations fit a component budget?</p>
+                <p class="project-finding">With 16 GB RAM, raising the budget from €1,500 to €2,000 increases the eligible combinations from 82 to 112.</p>
+                <p class="project-method">I standardised component names across 3,673 benchmark runs, matched GPU memory variants to price quotes, and designed Tableau views for cost versus performance and budget-based ranking.</p>
+              </div>
+              <figure class="project-visual">
+                <div class="chart">
+                  <h4 class="chart-title">Eligible combinations by budget</h4>
+                  <p class="chart-note">Minimum five matched runs per combination</p>
+                  <label class="d-flex align-items-center flex-wrap gap-2 mb-3">RAM capacity<select id="ram-capacity" class="form-select form-select-sm w-auto">
+                      <option value="16">16 GB</option>
+                      <option value="32">32 GB</option>
+                      <option value="64">64 GB</option>
+                      <option value="128">128 GB</option>
+                    </select>
+                  </label>
+                  <div class="chart-row">
+                    <span>€1,500</span>
+                    <div class="chart-plot">
+                      <div class="chart-track" aria-hidden="true" style="--tick-spacing: 16.666666666666668%;">
+                        <div class="chart-bar" style="width: 68.3333%;">
+                        </div>
+                      </div>
+                      <strong class="chart-value" style="left: 68.3333%;">82</strong>
+                    </div>
+                  </div>
+                  <div class="chart-row">
+                    <span>€2,000</span>
+                    <div class="chart-plot">
+                      <div class="chart-track" aria-hidden="true" style="--tick-spacing: 16.666666666666668%;">
+                        <div class="chart-bar" style="width: 93.3333%;">
+                        </div>
+                      </div>
+                      <strong class="chart-value" style="left: 93.3333%;">112</strong>
+                    </div>
+                  </div>
+                  <div class="chart-axis" aria-hidden="true">
+                    <span>0</span>
+                    <span>20</span>
+                    <span>40</span>
+                    <span>60</span>
+                    <span>80</span>
+                    <span>100</span>
+                    <span>120</span>
+                  </div>
+                  <p class="chart-axis-label">Number of eligible combinations</p>
+                  <p id="budget-result" class="small mt-3 mb-0" role="status">With 16 GB RAM, 82 combinations qualify at €1,500 and 112 at €2,000.</p>
+                </div>
+              </figure>
+            </div>
+          </article>
+        </div>
+        <div class="col-12" data-topic="Machine Learning">
+          <article class="card project">
+            <div class="feature-grid">
+              <div class="card-body">
+                <h3 class="card-title mb-3">Neural Network Classification</h3>
+                <p class="project-label">Machine Learning · Year 3</p>
+                <p>I compared neural network configurations on a synthetic five-class dataset, using a validation split to assess changes to architecture and training settings.</p>
+                <p class="project-finding">Class 0 was most often mistaken for class 4.</p>
+              </div>
+              <figure class="project-visual">
+                <figcaption>Final model confusion matrix on the held-out test set</figcaption>
+                <img class="img-fluid" src="confusion-matrix.png" alt="Five-class test confusion matrix. Rows are true labels and columns are predicted labels. The diagonal shows correct predictions. The largest error was 550 class 0 examples predicted as class 4." width="538" height="470">
+              </figure>
+            </div>
+          </article>
+        </div>
+        <div class="col-12" data-topic="Web Development">
+          <article class="card project">
+            <div class="feature-grid">
+              <div class="card-body">
+                <h3 class="card-title mb-3">EV Public Charging Network</h3>
+                <p class="project-label">Web Development · Year 2</p>
+                <p>A SvelteKit application for browsing public EV charging records stored in Supabase.</p>
+              </div>
+              <figure class="project-visual">
+                <ol class="project-flow">
+                  <li>Customer filter</li>
+                  <li>Charging sessions</li>
+                  <li>Session details</li>
+                </ol>
+                <figcaption class="flow-caption">Energy consumed is shown for each session.</figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="container profile-sections">
+      <div class="profile-intro">
+      <section id="about" class="detail-section" aria-labelledby="about-title"><h2 id="about-title">About me</h2><p data-profile="about"></p></section>
+      <section id="education" class="detail-section" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <div><p class="mb-1 fw-semibold" data-profile="school"></p><p class="mb-1" data-profile="programme"></p><p class="mb-0" data-profile="studyDates"></p><p class="mt-2 mb-0" data-profile="previousGpa"></p></div>
+      </section>
+      </div>
+      <section id="experience" class="detail-section" aria-labelledby="experience-title">
+        <h2 id="experience-title">Work experience</h2>
+        <ul id="experience-list" class="list-unstyled mb-0"></ul>
+      </section>
+      <section id="skills" class="detail-section" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills &amp; achievements</h2>
+        <div><ul id="skill-list" class="skill-list"></ul><p data-profile="achievements"></p></div>
+      </section>
+      <section id="contact" class="detail-section" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <div>
+          <p data-contact-empty>Email and professional links will appear here.</p>
+          <p data-email-row hidden><a data-email></a></p>
+          <div class="d-flex gap-2 flex-wrap">
+            <span data-career-row hidden><a class="btn btn-accent" data-career>Professional profile</a></span>
+            <button class="btn btn-line" type="button" data-copy disabled>Copy Email</button>
+          </div>
+          <p class="copy-status mt-2 mb-0" data-copy-status role="status"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal fade" id="contact-modal" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h2 class="modal-title h4" id="modal-title">Contact details</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">
+          <p data-contact-empty>Email and professional links will appear here.</p>
+          <p data-email-row hidden><a data-email></a></p>
+          <p data-career-row hidden><a data-career>Professional profile</a></p>
+          <button type="button" class="btn btn-accent" data-copy disabled>Copy Email</button>
+          <p class="copy-status mt-2 mb-0" data-copy-status role="status"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
